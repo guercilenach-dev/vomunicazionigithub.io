@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurCorp Connect - Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100;300;400;600;800&display=swap');
+        
+        :root {
+            --brand-orange: #ff6b00;
+            --brand-dark: #0f172a;
+        }
+
+        body { 
+            font-family: 'Geist', sans-serif; 
+            background-color: var(--brand-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            border-color: var(--brand-orange);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(255, 107, 0, 0.1);
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+        }
+
+        .btn-primary:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            background-color: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="text-slate-200">
+
+    <!-- HEADER / NAV -->
+    <nav class="fixed w-full z-[100] px-4 py-4">
+        <div class="max-w-6xl mx-auto glass rounded-2xl px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/20">
+                    <i class="fas fa-shield-halved text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="text-lg font-extrabold tracking-tight text-white block leading-none">SECURCORP</span>
+                    <span class="text-[10px] text-orange-500 font-bold tracking-[0.2em] uppercase">Connect</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 font-medium text-sm">
+                <a href="#dashboard" class="text-slate-400 hover:text-orange-500 transition-colors">Dashboard</a>
+                <a href="#eventi" class="text-slate-400 hover:text-orange-500 transition-colors">Eventi</a>
+                <a href="#corsi" class="text-slate-400 hover:text-orange-500 transition-colors">Formazione</a>
+                <a href="#documenti" class="text-slate-400 hover:text-orange-500 transition-colors">Documenti</a>
+            </div>
+
+            <div class="flex items-center gap-4 border-l border-slate-700 pl-6">
+                <div class="flex flex-col items-end hidden sm:block">
+                    <span class="text-xs font-bold text-white">M. Rossi</span>
+                    <span class="text-[10px] text-slate-500">Operatore Liv. 4</span>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-slate-700 border-2 border-orange-500/30 overflow-hidden">
+                    <img src="https://i.pravatar.cc/100?u=secur" alt="User Profile">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 pt-32 pb-20">
+        
+        <!-- DASHBOARD / ALERTS -->
+        <section id="dashboard" class="mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-end">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="status-dot"></span>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Sistemi Operativi Online</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
+                        Bentornato nel tuo <br><span class="text-orange-500 italic">Workspace.</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg max-w-lg leading-relaxed">
+                        Tutte le risorse aziendali, la formazione e i turni coordinati in un unico ambiente protetto.
+                    </p>
+                </div>
+                
+                <div class="relative group cursor-pointer">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-orange-600 to-red-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative glass p-6 rounded-2xl border-l-4 border-orange-500">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-orange-500/20 text-orange-500 text-[10px] font-black px-2 py-1 rounded">ALERT CRITICO</span>
+                            <i class="fas fa-bolt text-orange-500"></i>
+                        </div>
+                        <h3 class="text-white font-bold mb-2">Aggiornamento Radio</h3>
+                        <p class="text-sm text-slate-400">Nuovi canali crittografati attivi dalle ore 20:00.</p>
+                        <button class="mt-4 text-xs font-bold text-orange-500 hover:text-orange-400 flex items-center gap-2">
+                            LEGGI ISTRUZIONI <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RAPID ACCESS -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-slate-800/50 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-500 mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-calendar-alt text-xl"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider">Miei Turni</span>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-slate-800/50 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-full flex items-center justify-center text-purple-500 mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-envelope-open-text text-xl"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider">Bacheca HR</span>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-slate-800/50 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-briefcase-medical text-xl"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider">Assenze</span>
+                </div>
+                <div class="glass p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-slate-800/50 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center text-orange-500 mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-map-marked-alt text-xl"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider">Mappe Siti</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTI SECTION -->
+        <section id="eventi" class="mb-24 pt-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-2">Prossimi Tornei & Eventi</h2>
+                    <p class="text-slate-400">Dimostra le tue abilità e guadagna certificazioni extra.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-orange-500 transition-colors">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-orange-500 transition-colors">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Event Card 1 -->
+                <div class="glass rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1579803107115-44239b4b2e23?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Esercitazione">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-orange-600 text-[10px] font-black px-3 py-1 rounded-full shadow-lg">BRONZO</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-orange-500 text-xs font-bold mb-3 uppercase tracking-tighter">
+                            <i class="far fa-clock"></i> 15 Ottobre • 09:00
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Rapid Response Challenge</h3>
+                        <p class="text-sm text-slate-400 mb-6">Test di velocità per il primo intervento in scenari di intrusione civile.</p>
+                        <button class="w-full py-3 bg-white text-slate-950 rounded-xl font-bold text-sm btn-primary shadow-lg shadow-white/5">
+                            Iscriviti Ora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="glass rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Cyber Security">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-red-600 text-[10px] font-black px-3 py-1 rounded-full shadow-lg">AVANZATO</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-orange-500 text-xs font-bold mb-3 uppercase tracking-tighter">
+                            <i class="far fa-clock"></i> 22 Ottobre • 14:00
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Cyber-Sec Simulation</h3>
+                        <p class="text-sm text-slate-400 mb-6">Protezione perimetrale digitale e gestione allarmi da remoto.</p>
+                        <button class="w-full py-3 bg-white text-slate-950 rounded-xl font-bold text-sm btn-primary shadow-lg shadow-white/5">
+                            Iscriviti Ora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="glass rounded-3xl overflow-hidden card-hover group">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2959213?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Team">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-blue-600 text-[10px] font-black px-3 py-1 rounded-full shadow-lg">TEAM</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-orange-500 text-xs font-bold mb-3 uppercase tracking-tighter">
+                            <i class="far fa-clock"></i> 05 Novembre • 10:00
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Softair Cup Tactical</h3>
+                        <p class="text-sm text-slate-400 mb-6">Esercitazione di coordinamento squadre in ambiente boschivo.</p>
+                        <button class="w-full py-3 bg-white text-slate-950 rounded-xl font-bold text-sm btn-primary shadow-lg shadow-white/5">
+                            Iscriviti Ora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMAZIONE SECTION -->
+        <section id="corsi" class="mb-24 pt-12">
+            <h2 class="text-3xl font-bold text-white mb-10 text-center">Accademia Formativa</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Course Item 1 -->
+                <div class="glass p-1 rounded-3xl overflow-hidden group transition-all duration-300 hover:bg-white/5">
+                    <div class="p-6 flex flex-col sm:flex-row gap-6">
+                        <div class="w-20 h-20 bg-orange-600/20 rounded-2xl flex items-center justify-center text-orange-500 text-3xl shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-users-viewfinder"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-black tracking-widest text-green-500 bg-green-500/10 px-2 py-1 rounded">LIVELLO BASE</span>
+                                <span class="text-xs text-slate-500 font-bold">12 Moduli</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2">De-escalation e Gestione Folle</h4>
+                            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Studio del comportamento collettivo e tecniche verbali per ridurre il rischio di scontro fisico.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded-lg">#Psicologia</span>
+                                <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded-lg">#Contenimento</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                             <button class="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all">
+                                <i class="fas fa-play ml-1"></i>
+                             </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Item 2 -->
+                <div class="glass p-1 rounded-3xl overflow-hidden group transition-all duration-300 hover:bg-white/5">
+                    <div class="p-6 flex flex-col sm:flex-row gap-6">
+                        <div class="w-20 h-20 bg-red-600/20 rounded-2xl flex items-center justify-center text-red-500 text-3xl shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-user-ninja"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-black tracking-widest text-red-500 bg-red-500/10 px-2 py-1 rounded">ESPERTO</span>
+                                <span class="text-xs text-slate-500 font-bold">8 Moduli</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2">Close Protection Protocol</h4>
+                            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Formazione avanzata per la scorta VIP in ambienti ad alto rischio e aree urbane congestionate.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded-lg">#VIP</span>
+                                <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded-lg">#Armi</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                             <button class="w-12 h-12 rounded-full border border-slate-700 flex items-center justify-center hover:bg-white hover:text-slate-950 transition-all">
+                                <i class="fas fa-play ml-1"></i>
+                             </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCUMENTI SECTION -->
+        <section id="documenti" class="pt-12">
+             <div class="glass rounded-3xl p-8 border-dashed border-2 border-slate-700">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center text-orange-500">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Centro Procedure (SOP)</h2>
+                        <p class="text-sm text-slate-400">Documenti operativi sincronizzati con la Centrale.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="flex items-center justify-between p-4 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors cursor-pointer group">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-file-pdf text-red-500"></i>
+                            <span class="text-xs font-bold text-slate-300">PROTOCOLLO ALPHA</span>
+                        </div>
+                        <i class="fas fa-download text-slate-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors cursor-pointer group">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-file-pdf text-red-500"></i>
+                            <span class="text-xs font-bold text-slate-300">MANUALE RADIO</span>
+                        </div>
+                        <i class="fas fa-download text-slate-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors cursor-pointer group">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-file-pdf text-red-500"></i>
+                            <span class="text-xs font-bold text-slate-300">EVACUAZIONE</span>
+                        </div>
+                        <i class="fas fa-download text-slate-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors cursor-pointer group">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-file-shield text-blue-500"></i>
+                            <span class="text-xs font-bold text-slate-300">PRIVACY 2024</span>
+                        </div>
+                        <i class="fas fa-download text-slate-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                </div>
+             </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950/50 border-t border-slate-900 py-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fas fa-shield-halved text-orange-600"></i>
+                    <span class="font-black text-white uppercase tracking-tighter">SecurCorp Connect</span>
+                </div>
+                <p class="text-[10px] text-slate-500 uppercase tracking-widest">Employee Experience Portal • v2.4.0</p>
+            </div>
+            <div class="flex gap-8 text-xs font-bold text-slate-500">
+                <a href="#" class="hover:text-white transition-colors">SUPPORTO</a>
+                <a href="#" class="hover:text-white transition-colors">PRIVACY</a>
+                <a href="#" class="hover:text-white transition-colors">HR CONTACTS</a>
+            </div>
+            <div class="text-[10px] text-slate-600 text-center md:text-right">
+                Solo per uso interno. La divulgazione non autorizzata <br> 
+                sarà perseguita a norma di legge.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Micro-interazione per scroll fluido e reveal degli elementi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simulazione di caricamento dati e micro-animazioni all'hover sui pulsanti
+        const buttons = document.querySelectorAll('.btn-primary');
+        buttons.forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.95)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
